@@ -1,0 +1,87 @@
+﻿@page
+@model ZealandLokaleBookinger.Pages.RoomsPage.AdminRoomsModel
+@{
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1 class="fw-bold">
+            Lokaler Administration
+        </h1>
+
+            <a asp-page="/RoomsPage/CreateRoom"
+               class="btn btn-success">
+                Tilføj lokale
+            </a>
+
+        </div>
+
+
+
+    <table class="table table-hover align-middle text-center shadow-sm">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>Id</th>
+                <th>Lokale</th>
+                <th>Billede</th>
+                <th>Aktion</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var room in Model.Rooms)
+            {
+                <tr>
+
+                    <td>@room.Id</td>
+
+                    <td>@room.Number</td>
+
+                    <td>
+                        <img src="@Url.Content("~/Photo/" + room.Image)"
+                             width="140"
+                             height="90"
+                             style="object-fit:cover; border-radius:10px;" />
+                    </td>
+
+                    <td>
+
+                        <div class="d-flex justify-content-center gap-2">
+
+                            <a asp-page="/RoomsPage/EditRoom"
+                               asp-route-id="@room.Id"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-page="/RoomsPage/DeleteRoom"
+                               asp-route-id="@room.Id"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                      
+
+                        </div>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+    <div class="mt-3">
+        <a asp-page="/LogInPage/AdminDashBoard"
+           class="btn btn-secondary">
+            Tilbage
+        </a>
+    </div>
+
+</div>

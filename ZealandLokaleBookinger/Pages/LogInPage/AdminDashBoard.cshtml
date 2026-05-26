@@ -1,0 +1,34 @@
+﻿@page
+@model ZealandLokaleBookinger.Pages.LogInPage.AdminDashBoardModel
+@{
+}
+
+<h2 class="dashboard-title">Admin Dashboard</h2>
+
+<div class="dashboard-container">
+
+    <a asp-page="/UsersPage/GetAllUsers" asp-route-role="Studerende" class="dashboard-card blue">
+        <div class="icon"><i class="bi bi-mortarboard-fill"></i></div>
+        <h4>Studerende</h4>
+        <p>Se alle studerende</p>
+    </a>
+
+    <a asp-page="/UsersPage/GetAllUsers" asp-route-role="Underviser" class="dashboard-card orange">
+        <div class="icon"><i class="bi bi-person-workspace"></i></div>
+        <h4>Undervisere</h4>
+        <p>Se alle undervisere</p>
+    </a>
+
+    <a asp-page="/RoomsPage/GetAllRooms" class="dashboard-card green">
+        <div class="icon"><i class="bi bi-building"></i></div>
+        <h4>Lokaler</h4>
+        <p>Se alle lokaler</p>
+    </a>
+
+    <a asp-page="/BookingPage/GetAllBookings" class="dashboard-card purple">
+        <div class="icon"><i class="bi bi-calendar-check"></i></div>
+        <h4>Bookinger</h4>
+        <p>Se alle bookinger</p>
+    </a>
+
+</div>

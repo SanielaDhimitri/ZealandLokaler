@@ -1,0 +1,93 @@
+﻿@page "{id:int}"
+@model ZealandLokaleBookinger.Pages.RoomsPage.EditRoomModel
+@{
+}
+
+<div class="container d-flex justify-content-center align-items-center"
+     style="min-height:75vh;">
+
+    <form method="post"
+          enctype="multipart/form-data"
+          class="card shadow-lg border-0 rounded-4 p-5"
+          style="width:600px;">
+
+        <input type="hidden" asp-for="Room.Id" />
+        <input type="hidden" asp-for="Room.Image" />
+
+        <div class="text-center mb-4">
+
+            <h2 class="fw-bold">
+                Rediger lokale
+            </h2>
+
+        </div>
+
+        <!-- CURRENT IMAGE -->
+        <div class="text-center mb-4">
+
+            <img src="/Photo/@Model.Room.Image"
+                 width="250"
+                 class="rounded shadow-sm"
+                 style="object-fit:cover;" />
+
+        </div>
+
+        <!-- NEW IMAGE -->
+        <div class="mb-4">
+
+            <label class="form-label fw-semibold">
+                Ny billede
+            </label>
+
+            <input type="file"
+                   asp-for="ImageFile"
+                   class="form-control" />
+
+        </div>
+
+        <!-- NUMBER -->
+        <div class="mb-4">
+
+            <label class="form-label fw-semibold">
+                Lokalenummer
+            </label>
+
+            <input asp-for="Room.Number"
+                   class="form-control form-control-lg" />
+
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="mb-4">
+
+            <label class="form-label fw-semibold">
+                Beskrivelse
+            </label>
+
+            <textarea asp-for="Room.Description"
+                      class="form-control"
+                      rows="4"></textarea>
+
+        </div>
+
+        <div class="d-flex justify-content-center gap-3">
+
+            <button type="submit"
+                    class="btn btn-success px-5">
+
+                Gem
+
+            </button>
+
+            <a asp-page="/RoomsPage/AdminRooms"
+               class="btn btn-outline-secondary px-5">
+
+                Annuller
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>

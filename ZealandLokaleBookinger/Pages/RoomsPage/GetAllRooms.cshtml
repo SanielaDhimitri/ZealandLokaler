@@ -1,0 +1,147 @@
+﻿@page
+@model ZealandLokaleBookinger.Pages.RoomsPage.GetAllRoomsModel
+@{
+}
+
+<div class="container py-5">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+        <div>
+
+            <h1 class="fw-bold mb-1">
+                Lokaler
+            </h1>
+
+            <p class="text-muted mb-0">
+                Find og book et lokale hurtigt
+            </p>
+
+        </div>
+
+        <a asp-page="/BookingPage/MyBookings"
+           class="btn btn-primary px-4 py-2 rounded-pill shadow">
+
+            <i class="bi bi-calendar2-check me-2"></i>
+            Mine bookinger
+
+        </a>
+
+    </div>
+
+    <!-- SEARCH -->
+    <div class="card shadow-sm border-0 rounded-4 mb-5">
+        A
+        <div class="card-body p-4">
+
+            <form method="post"
+                  class="d-flex gap-3">
+
+                <input asp-for="SearchString"
+                       class="form-control form-control-lg rounded-3"
+                       placeholder="Søg lokale nummer" />
+
+                <button type="submit"
+                        asp-page-handler="Search"
+                        class="btn btn-primary px-4 rounded-3">
+
+                    <i class="bi bi-search me-2"></i>
+                    Søg
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- ROOM CARDS -->
+    <div class="row g-4">
+
+        @if (Model.Rooms != null)
+        {
+            foreach (var room in Model.Rooms)
+            {
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="card h-100 shadow border-0 rounded-4 overflow-hidden">
+
+                        <!-- IMAGE -->
+                        <img src="/Photo/@room.Image"
+                             class="card-img-top"
+                             style="height:220px; object-fit:cover;" />
+
+                        <!-- BODY -->
+                        <div class="card-body p-4">
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                                <h4 class="fw-bold mb-0">
+                                    Lokale @room.Number
+                                </h4>
+
+                                <span class="badge bg-dark rounded-pill px-3 py-2">
+                                    Id: @room.Id
+                                </span>
+
+                            </div>
+
+                            <p class="text-muted">
+
+                                Moderne lokale klar til booking.
+
+                            </p>
+
+                        </div>
+
+                        <!-- FOOTER -->
+                        <div class="card-footer bg-white border-0 p-4">
+
+                            <div class="d-flex justify-content-between gap-2">
+
+                                <a class="btn btn-outline-primary w-50 rounded-3"
+                                   asp-page="DetailRoom"
+                                   asp-route-id="@room.Id">
+
+                                    <i class="bi bi-info-circle me-2"></i>
+                                    Info
+
+                                </a>
+
+                                <a class="btn btn-success w-50 rounded-3 shadow-sm"
+                                   asp-page="/BookingPage/CreateBooking"
+                                   asp-route-roomId="@room.Id">
+
+                                    <i class="bi bi-calendar-check me-2"></i>
+                                    Book
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        }
+
+    </div>
+
+    <!-- BACK BUTTON -->
+    <div class="text-center mt-5">
+
+        <a asp-page="/LogInPage/LogIn"
+           class="btn btn-secondary px-5 py-2 rounded-3">
+
+            <i class="bi bi-arrow-left me-2"></i>
+            Tilbage
+
+        </a>
+
+    </div>
+
+</div>

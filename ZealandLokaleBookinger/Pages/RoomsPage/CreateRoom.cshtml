@@ -1,0 +1,86 @@
+﻿@page
+@model ZealandLokaleBookinger.Pages.RoomsPage.CreateRoomModel
+@{
+}
+
+<div class="container d-flex justify-content-center align-items-center"
+     style="min-height:75vh;">
+
+    <form method="post"
+          enctype="multipart/form-data"
+          class="card shadow-lg border-0 rounded-4 p-5"
+          style="width: 600px;">
+
+        <div class="text-center mb-4">
+
+            <i class="bi bi-building-add text-success"
+               style="font-size:60px;"></i>
+
+            <h2 class="fw-bold mt-3">
+                Opret lokale
+            </h2>
+
+        </div>
+
+        <!-- NUMBER -->
+        <div class="mb-4">
+
+            <label class="form-label fw-semibold">
+                Lokalenummer
+            </label>
+
+            <input asp-for="Room.Number"
+                   class="form-control form-control-lg" />
+
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="mb-4">
+
+            <label class="form-label fw-semibold">
+                Beskrivelse
+            </label>
+
+            <textarea asp-for="Room.Description"
+                      class="form-control"
+                      rows="4"></textarea>
+
+        </div>
+
+        <!-- IMAGE -->
+        <div class="mb-4">
+
+            <label class="form-label fw-semibold">
+                Upload billede
+            </label>
+
+            <input type="file"
+                   asp-for="ImageFile"
+                   class="form-control" />
+
+        </div>
+
+        <div class="d-flex justify-content-center gap-3">
+
+            <button type="submit"
+                    class="btn btn-success px-5">
+
+                <i class="bi bi-plus-circle"></i>
+                Opret
+
+            </button>
+
+            <a asp-page="/RoomsPage/AdminRooms"
+               class="btn btn-outline-secondary px-5">
+
+                Annuller
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+

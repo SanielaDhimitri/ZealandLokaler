@@ -1,0 +1,100 @@
+﻿@page
+@model ZealandLokaleBookinger.Pages.UsersPage.GetAllUsersModel
+
+<div class="container py-5">
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h2 class="fw-bold mb-0">
+                    Brugere
+                </h2>
+
+                <i class="bi bi-people-fill text-primary"
+                   style="font-size:40px;"></i>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle table-hover">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>Id</th>
+                            <th>Navn</th>
+                            <th class="text-center" style="width:220px;">
+                                Aktion
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var user in Model.Users)
+                        {
+                            <tr>
+
+                                <td class="fw-semibold">
+                                    @user.Id
+                                </td>
+
+                                <td>
+                                    @user.Name
+                                </td>
+
+                                <td class="text-center">
+
+                                    <a asp-page="/UsersPage/EditUser"
+                                       asp-route-id="@user.Id"
+                                       class="btn btn-warning btn-sm rounded-3 px-3 me-2">
+
+                                        <i class="bi bi-pencil-square me-1"></i>
+                                        Rediger
+
+                                    </a>
+
+                                    <a asp-page="/UsersPage/DeleteUser"
+                                       asp-route-id="@user.Id"
+                                       class="btn btn-danger btn-sm rounded-3 px-3">
+
+                                        <i class="bi bi-trash me-1"></i>
+                                        Slet
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="mt-4 text-center">
+
+                <a asp-page="/LogInPage/AdminDashBoard"
+                   class="btn btn-secondary px-5 rounded-3">
+
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Tilbage
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,42 @@
+﻿@page "{id:int}"
+@model ZealandLokaleBookinger.Pages.RoomsPage.DetailRoomModel
+
+<h1 class="mb-4 text-center">
+    Lokale detaljer
+</h1>
+
+<div class="d-flex justify-content-center">
+
+    <div class="card shadow-lg p-4"
+         style="width:700px; border-radius:20px;">
+
+        <h2 class="text-center mb-4">
+            @Model.Room.Number
+        </h2>
+
+        <div class="text-center mb-4">
+
+            <img src="@Url.Content("~/Photo/" + Model.Room.Image)"
+                 class="img-fluid rounded"
+                 style="width:100%;
+                        max-height:350px;
+                        object-fit:cover;" />
+
+        </div>
+
+        <div class="fs-5 mb-4 text-center">
+            @Model.Room.Description
+        </div>
+
+        <div class="text-center">
+
+            <a asp-page="GetAllRooms"
+               class="btn btn-secondary px-4">
+                Tilbage
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

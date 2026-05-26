@@ -1,0 +1,212 @@
+﻿@page "{roomId:int}"
+@model ZealandLokaleBookinger.Pages.BookingPage.CreateBookingModel
+@{
+}
+<div class="container ">
+
+    <div class="row justify-content-center align-items-center min-vh-100">
+
+        <div class="col-lg-7">
+
+            <form method="post"
+                  class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-body p-5">
+
+                    <input type="hidden"
+                           asp-for="Booking.RoomId" />
+
+                    <div class="text-center mb-5">
+
+                        <i class="bi bi-calendar-check text-primary"
+                           style="font-size:70px;"></i>
+
+                        <h2 class="fw-bold mt-3">
+                            Book lokale
+                        </h2>
+
+                        <p class="text-muted">
+                            Reservér et lokale hurtigt og nemt
+                        </p>
+
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger rounded-3">
+                            @Model.ErrorMessage
+                        </div>
+                    }
+
+                    <!-- ROOM -->
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+                            Lokale
+                        </label>
+
+                        <input value="@Model.Room.Number"
+                               class="form-control form-control-lg rounded-3"
+                               readonly />
+
+                    </div>
+
+                    <!-- DATE -->
+                    <div class="mb-4">
+
+                        <label asp-for="Booking.Date"
+                               class="form-label fw-semibold">
+
+                            Dato
+
+                        </label>
+
+                        <input asp-for="Booking.Date"
+                               type="date"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                               class="form-control form-control-lg rounded-3" />
+
+                    </div>
+
+                    <!-- START TIME -->
+                    <div class="mb-4">
+
+                        <label asp-for="Booking.StartTime"
+                               class="form-label fw-semibold">
+
+                            Starttid
+
+                        </label>
+
+                        <select asp-for="Booking.StartTime"
+                                class="form-select form-select-lg rounded-3">
+
+                            <option value="">
+                                Vælg tidspunkt
+                            </option>
+
+                            <option value="08:00">08:00</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="13:00">13:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- END TIME -->
+                    <div class="mb-5">
+
+                        <label asp-for="Booking.EndTime"
+                               class="form-label fw-semibold">
+
+                            Sluttid
+
+                        </label>
+
+                        <select asp-for="Booking.EndTime"
+                                class="form-select form-select-lg rounded-3">
+
+                            <option value="">
+                                Vælg sluttid
+                            </option>
+
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="13:00">13:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                            <option value="18:00">18:00</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- EXISTING BOOKINGS -->
+                    <div class="mb-5">
+
+                        <h5 class="fw-bold mb-3">
+                            Eksisterende bookinger
+                        </h5>
+
+                        @if (Model.ExistingBookings.Any())
+                        {
+                            <div class="list-group">
+
+                                @foreach (var booking in Model.ExistingBookings)
+                                {
+                                    <div class="list-group-item rounded-3 mb-2 border">
+
+                                        <div class="d-flex justify-content-between align-items-center">
+
+                                            <div>
+                                                <strong>
+                                                    @booking.Date.ToString("dd-MM-yyyy")
+                                                </strong>
+                                            </div>
+
+                                            <div class="text-muted">
+
+                                                @booking.StartTime.ToString(@"hh\:mm")
+                                                -
+                                                @booking.EndTime.ToString(@"hh\:mm")
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                }
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-light border rounded-3">
+
+                                Ingen bookinger endnu
+
+                            </div>
+                        }
+
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="d-flex justify-content-center gap-3">
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg px-5 rounded-3">
+
+                            <i class="bi bi-check-circle me-2"></i>
+                            Book
+
+                        </button>
+
+                        <a asp-page="/RoomsPage/GetAllRooms"
+                           class="btn btn-outline-secondary btn-lg px-5 rounded-3">
+
+                            Annuller
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

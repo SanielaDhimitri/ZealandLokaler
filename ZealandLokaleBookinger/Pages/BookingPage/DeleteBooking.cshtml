@@ -1,0 +1,41 @@
+﻿@page "{id:int}"
+@model ZealandLokaleBookinger.Pages.BookingPage.DeleteBookingModel
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="text-danger mb-4">
+            Slet booking
+        </h2>
+
+        <p>
+            Er du sikker?
+        </p>
+
+        <p>
+            <strong>Lokale:</strong> @Model.Booking.Room.Number
+        </p>
+
+        <form method="post">
+
+            <button type="submit"
+                    asp-page-handler="Delete"
+                    class="btn btn-danger">
+
+                Slet
+
+            </button>
+
+            <a asp-page="MyBookings"
+               class="btn btn-secondary">
+
+                Annuller
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

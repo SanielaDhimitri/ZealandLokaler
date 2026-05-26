@@ -1,0 +1,103 @@
+﻿@page "{id:int}"
+@model ZealandLokaleBookinger.Pages.UsersPage.EditUserModel
+@{
+}
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 d-flex flex-column align-items-center">
+
+            <h2 class="mb-4 text-center">
+                Rediger bruger
+            </h2>
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3">
+            </div>
+
+            <form method="post"
+                  class="card p-4 shadow-sm rounded-4 w-100"
+                  style="max-width:500px;">
+
+                <input type="hidden" asp-for="User.Id" />
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Navn
+                    </label>
+
+                    <input asp-for="User.Name"
+                           class="form-control" />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Email
+                    </label>
+
+                    <input asp-for="User.Email"
+                           class="form-control" />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Password
+                    </label>
+
+                    <input asp-for="User.Password"
+                           class="form-control" />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Rolle
+                    </label>
+
+                    <select asp-for="User.Role.Id"
+                            class="form-select">
+
+                        <option value="2">
+                            Underviser
+                        </option>
+
+                        <option value="3">
+                            Studerende
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="d-flex justify-content-between">
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        Gem
+
+                    </button>
+
+                    <a asp-page="/UsersPage/GetAllUsers"
+                       class="btn btn-secondary">
+
+                        Annuller
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
