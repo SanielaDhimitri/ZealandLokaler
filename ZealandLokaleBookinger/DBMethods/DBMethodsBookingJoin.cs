@@ -253,7 +253,6 @@ JOIN Room r ON b.RoomId = r.Id";
             Room room = new Room(
                 reader.GetInt32(reader.GetOrdinal("RoomId")),
                 reader.GetString(reader.GetOrdinal("Number")),
-                reader.GetString(reader.GetOrdinal("Image")),
                 reader.GetString(reader.GetOrdinal("Description"))
             );
 

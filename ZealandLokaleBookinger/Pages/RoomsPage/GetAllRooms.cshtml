@@ -32,7 +32,7 @@
 
     <!-- SEARCH -->
     <div class="card shadow-sm border-0 rounded-4 mb-5">
-        A
+        
         <div class="card-body p-4">
 
             <form method="post"
@@ -68,12 +68,6 @@
 
                     <div class="card h-100 shadow border-0 rounded-4 overflow-hidden">
 
-                        <!-- IMAGE -->
-                        <img src="/Photo/@room.Image"
-                             class="card-img-top"
-                             style="height:220px; object-fit:cover;" />
-
-                        <!-- BODY -->
                         <div class="card-body p-4">
 
                             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -89,14 +83,11 @@
                             </div>
 
                             <p class="text-muted">
-
-                                Moderne lokale klar til booking.
-
+                                @room.Description
                             </p>
 
                         </div>
 
-                        <!-- FOOTER -->
                         <div class="card-footer bg-white border-0 p-4">
 
                             <div class="d-flex justify-content-between gap-2">
@@ -104,19 +95,13 @@
                                 <a class="btn btn-outline-primary w-50 rounded-3"
                                    asp-page="DetailRoom"
                                    asp-route-id="@room.Id">
-
-                                    <i class="bi bi-info-circle me-2"></i>
                                     Info
-
                                 </a>
 
                                 <a class="btn btn-success w-50 rounded-3 shadow-sm"
                                    asp-page="/BookingPage/CreateBooking"
                                    asp-route-roomId="@room.Id">
-
-                                    <i class="bi bi-calendar-check me-2"></i>
                                     Book
-
                                 </a>
 
                             </div>
@@ -125,7 +110,9 @@
 
                     </div>
 
-                </div>
+                    </div>
+
+                
             }
         }
 
@@ -142,6 +129,4 @@
 
         </a>
 
-    </div>
-
-</div>
+    </div>    </div>

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\sanie\\Desktop\\Done\\ZealandLokaleBookingerSaniela\\ZealandLokaleBookinger\\ZealandLokaleBookinger.csproj": {}
+    "C:\\Users\\sanie\\Source\\Repos\\ZealandLokaler11\\ZealandLokaleBookinger\\ZealandLokaleBookinger.csproj": {}
   },
   "projects": {
-    "C:\\Users\\sanie\\Desktop\\Done\\ZealandLokaleBookingerSaniela\\ZealandLokaleBookinger\\ZealandLokaleBookinger.csproj": {
+    "C:\\Users\\sanie\\Source\\Repos\\ZealandLokaler11\\ZealandLokaleBookinger\\ZealandLokaleBookinger.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\sanie\\Desktop\\Done\\ZealandLokaleBookingerSaniela\\ZealandLokaleBookinger\\ZealandLokaleBookinger.csproj",
+        "projectUniqueName": "C:\\Users\\sanie\\Source\\Repos\\ZealandLokaler11\\ZealandLokaleBookinger\\ZealandLokaleBookinger.csproj",
         "projectName": "ZealandLokaleBookinger",
-        "projectPath": "C:\\Users\\sanie\\Desktop\\Done\\ZealandLokaleBookingerSaniela\\ZealandLokaleBookinger\\ZealandLokaleBookinger.csproj",
+        "projectPath": "C:\\Users\\sanie\\Source\\Repos\\ZealandLokaler11\\ZealandLokaleBookinger\\ZealandLokaleBookinger.csproj",
         "packagesPath": "C:\\Users\\sanie\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\sanie\\Desktop\\Done\\ZealandLokaleBookingerSaniela\\ZealandLokaleBookinger\\obj\\",
+        "outputPath": "C:\\Users\\sanie\\Source\\Repos\\ZealandLokaler11\\ZealandLokaleBookinger\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

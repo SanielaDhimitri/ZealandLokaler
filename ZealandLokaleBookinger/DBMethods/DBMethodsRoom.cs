@@ -67,55 +67,51 @@ namespace ZealandLokaleBookinger.DBMethods
 {
     public class DBMethodsRoom : DBMethodsBase<Room>
     {
-        public DBMethodsRoom(IConfiguration config)
-            : base(
-                config.GetConnectionString("DefaultConnection"),
-                "Room",
-                "(Number, Image, Description) VALUES (@Number, @Image, @Description)")
-        {
-        }
+      
+            public DBMethodsRoom(IConfiguration config)
+                : base(
+                    config.GetConnectionString("DefaultConnection"),
+                    "Room",
+                    "(Number, Description) VALUES (@Number, @Description)")
+            {
+            }
 
-        protected override Room GetRow(SqlDataReader reader)
-        {
-            int id = reader.GetInt32(reader.GetOrdinal("Id"));
-            string number = reader.GetString(reader.GetOrdinal("Number"));
-            string description = reader.GetString(reader.GetOrdinal("Description"));
-            string image = reader.GetString(reader.GetOrdinal("Image"));
+            protected override Room GetRow(SqlDataReader reader)
+            {
+                int id = reader.GetInt32(reader.GetOrdinal("Id"));
+                string number = reader.GetString(reader.GetOrdinal("Number"));
+                string description = reader.GetString(reader.GetOrdinal("Description"));
 
-            return new Room(id, number, image, description);
-        }
+                return new Room(id, number, description);
+            }
 
-        protected override void AddParameterValues(SqlCommand cmd, Room room)
-        {
-            cmd.Parameters.AddWithValue("@Number", room.Number);
-            cmd.Parameters.AddWithValue("@Image", room.Image);
-            cmd.Parameters.AddWithValue("@Description", room.Description);
-        }
+            protected override void AddParameterValues(SqlCommand cmd, Room room)
+            {
+                cmd.Parameters.AddWithValue("@Number", room.Number);
+                cmd.Parameters.AddWithValue("@Description", room.Description);
+            }
 
-        // UPDATE ROOM
-        public async Task UpdateInDBAsync(Room room)
-        {
-            using SqlConnection conn =
-                new SqlConnection(ConnectionString);
+            public async Task UpdateInDBAsync(Room room)
+            {
+                using SqlConnection conn =
+                    new SqlConnection(ConnectionString);
 
-            await conn.OpenAsync();
+                await conn.OpenAsync();
 
-            string query = @"
+                string query = @"
                 UPDATE Room
                 SET Number=@Number,
-                    Image=@Image,
                     Description=@Description
                 WHERE Id=@Id";
 
-            using SqlCommand cmd =
-                new SqlCommand(query, conn);
+                using SqlCommand cmd =
+                    new SqlCommand(query, conn);
 
-            cmd.Parameters.AddWithValue("@Id", room.Id);
-            cmd.Parameters.AddWithValue("@Number", room.Number);
-            cmd.Parameters.AddWithValue("@Image", room.Image);
-            cmd.Parameters.AddWithValue("@Description", room.Description);
+                cmd.Parameters.AddWithValue("@Id", room.Id);
+                cmd.Parameters.AddWithValue("@Number", room.Number);
+                cmd.Parameters.AddWithValue("@Description", room.Description);
 
-            await cmd.ExecuteNonQueryAsync();
+                await cmd.ExecuteNonQueryAsync();
+            }
         }
     }
-}

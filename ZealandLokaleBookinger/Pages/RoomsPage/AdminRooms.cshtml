@@ -23,35 +23,22 @@
     <table class="table table-hover align-middle text-center shadow-sm">
 
         <thead class="table-dark">
-
             <tr>
                 <th>Id</th>
                 <th>Lokale</th>
-                <th>Billede</th>
                 <th>Aktion</th>
             </tr>
-
         </thead>
 
         <tbody>
-
             @foreach (var room in Model.Rooms)
             {
                 <tr>
-
                     <td>@room.Id</td>
 
                     <td>@room.Number</td>
 
                     <td>
-                        <img src="@Url.Content("~/Photo/" + room.Image)"
-                             width="140"
-                             height="90"
-                             style="object-fit:cover; border-radius:10px;" />
-                    </td>
-
-                    <td>
-
                         <div class="d-flex justify-content-center gap-2">
 
                             <a asp-page="/RoomsPage/EditRoom"
@@ -65,16 +52,14 @@
                                class="btn btn-danger btn-sm">
                                 Delete
                             </a>
-                      
 
                         </div>
-
                     </td>
-
                 </tr>
             }
-
         </tbody>
+
+      
 
     </table>
     <div class="mt-3">
