@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ZealandLokaleBookinger")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+677d922caacab48cd109ad5e7b7f058a702a5bd5")]
 [assembly: System.Reflection.AssemblyProductAttribute("ZealandLokaleBookinger")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ZealandLokaleBookinger")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -208,7 +208,6 @@ SELECT
 
     r.Id AS RoomId,
     r.Number,
-    r.Image,
     r.Description
 
 FROM Booking b
@@ -329,7 +328,6 @@ SELECT
 
     r.Id AS RoomId,
     r.Number,
-    r.Image,
     r.Description
 
 FROM Booking b
